@@ -2,7 +2,7 @@
     "name": "moderon-logic",
     "displayName": "Moderon Logic",
     "description": "EEPL (Easy Embedded sytems Programming Language) Support, Compiler, Debugger, Simulator, Flasher and code browsing.",
-    "version": "0.9.12",
+    "version": "0.9.13",
     "icon": "icon.png",
     "repository": {
         "url": "https://github.com/Retrograd-Studios/moderon-logic.git",
@@ -30,7 +30,10 @@
         "Other"
     ],
     "activationEvents": [
-        "onDebug"
+        "onDebug",
+        "onView:moderonLogic.sidebar",
+        "onLanguage:eepl",
+        "onStartupFinished"
     ],
     "main": "./dist/extension.js",
     "scripts": {
@@ -336,7 +339,7 @@
             },
             {
                 "command": "eepl.command.openFlasher",
-                "title": "Open EFlasher",
+                "title": "Open Boot loader",
                 "icon": "$(chip)"
             },
             {
@@ -369,6 +372,102 @@
                 "title": "Drop Debugger",
                 "category": "EEPL",
                 "icon": "$(settings)"
+            },
+            {
+                "command": "moderonLogic.title.buildAndFlash.en",
+                "title": "Build and Flash to Target",
+                "icon": {
+                    "dark": "res/titlebar/dark/flash.svg",
+                    "light": "res/titlebar/light/flash.svg"
+                }
+            },
+            {
+                "command": "moderonLogic.title.buildAndFlash.ru",
+                "title": "Собрать и прошить устройство",
+                "icon": {
+                    "dark": "res/titlebar/dark/flash.svg",
+                    "light": "res/titlebar/light/flash.svg"
+                }
+            },
+            {
+                "command": "moderonLogic.title.compileProject.en",
+                "title": "Compile project",
+                "icon": {
+                    "dark": "res/titlebar/dark/compile.svg",
+                    "light": "res/titlebar/light/compile.svg"
+                }
+            },
+            {
+                "command": "moderonLogic.title.compileProject.ru",
+                "title": "Собрать проект",
+                "icon": {
+                    "dark": "res/titlebar/dark/compile.svg",
+                    "light": "res/titlebar/light/compile.svg"
+                }
+            },
+            {
+                "command": "moderonLogic.title.runSimulator.en",
+                "title": "Run Simulator",
+                "icon": {
+                    "dark": "res/titlebar/dark/simulator.svg",
+                    "light": "res/titlebar/light/simulator.svg"
+                }
+            },
+            {
+                "command": "moderonLogic.title.runSimulator.ru",
+                "title": "Запустить симулятор",
+                "icon": {
+                    "dark": "res/titlebar/dark/simulator.svg",
+                    "light": "res/titlebar/light/simulator.svg"
+                }
+            },
+            {
+                "command": "moderonLogic.title.openFlasher.en",
+                "title": "Open Boot loader",
+                "icon": {
+                    "dark": "res/titlebar/dark/loader.svg",
+                    "light": "res/titlebar/light/loader.svg"
+                }
+            },
+            {
+                "command": "moderonLogic.title.openFlasher.ru",
+                "title": "Открыть загрузчик",
+                "icon": {
+                    "dark": "res/titlebar/dark/loader.svg",
+                    "light": "res/titlebar/light/loader.svg"
+                }
+            },
+            {
+                "command": "moderonLogic.title.attach.en",
+                "title": "Attach and start Debug (in development)",
+                "icon": {
+                    "dark": "res/titlebar/dark/attach.svg",
+                    "light": "res/titlebar/light/attach.svg"
+                }
+            },
+            {
+                "command": "moderonLogic.title.attach.ru",
+                "title": "Подключиться и запустить отладку (в разработке)",
+                "icon": {
+                    "dark": "res/titlebar/dark/attach.svg",
+                    "light": "res/titlebar/light/attach.svg"
+                }
+            },
+            {
+                "command": "moderonLogic.title.buildAndDebug.en",
+                "title": "Flash and start Debug (in development)",
+                "icon": {
+                    "dark": "res/titlebar/dark/build-debug.svg",
+                    "light": "res/titlebar/light/build-debug.svg"
+                }
+            },
+            {
+                "command": "moderonLogic.title.buildAndDebug.ru",
+                "title": "Прошить и запустить отладку (в разработке)",
+                "icon": {
+                    "dark": "res/titlebar/dark/build-debug.svg",
+                    "light": "res/titlebar/light/build-debug.svg"
+                }
             }
         ],
         "configuration": [
@@ -538,34 +637,114 @@
         "menus": {
             "editor/title": [
                 {
-                    "when": "resourceLangId == eepl",
-                    "command": "eepl.command.runSimulator",
-                    "group": "navigation@2"
-                },
-                {
-                    "when": "resourceLangId == eepl",
-                    "command": "eepl.command.compileProject",
-                    "group": "navigation@3"
-                },
-                {
-                    "when": "resourceLangId == eepl",
-                    "command": "eepl.command.openFlasher",
-                    "group": "navigation@4"
-                },
-                {
-                    "when": "resourceLangId == eepl",
-                    "command": "eepl.command.buildAndFlash",
+                    "when": "resourceLangId == eepl && !moderonLogicLangRu",
+                    "command": "moderonLogic.title.buildAndFlash.en",
                     "group": "navigation@0"
                 },
                 {
-                    "when": "resourceLangId == eepl",
-                    "command": "eepl.command.buildAndDebug",
+                    "when": "resourceLangId == eepl && moderonLogicLangRu",
+                    "command": "moderonLogic.title.buildAndFlash.ru",
+                    "group": "navigation@0"
+                },
+                {
+                    "when": "resourceLangId == eepl && !moderonLogicLangRu",
+                    "command": "moderonLogic.title.compileProject.en",
                     "group": "navigation@1"
                 },
                 {
-                    "when": "resourceLangId == eepl",
-                    "command": "eepl.command.attach",
+                    "when": "resourceLangId == eepl && moderonLogicLangRu",
+                    "command": "moderonLogic.title.compileProject.ru",
+                    "group": "navigation@1"
+                },
+                {
+                    "when": "resourceLangId == eepl && !moderonLogicLangRu",
+                    "command": "moderonLogic.title.runSimulator.en",
+                    "group": "navigation@2"
+                },
+                {
+                    "when": "resourceLangId == eepl && moderonLogicLangRu",
+                    "command": "moderonLogic.title.runSimulator.ru",
+                    "group": "navigation@2"
+                },
+                {
+                    "when": "resourceLangId == eepl && !moderonLogicLangRu",
+                    "command": "moderonLogic.title.openFlasher.en",
+                    "group": "navigation@3"
+                },
+                {
+                    "when": "resourceLangId == eepl && moderonLogicLangRu",
+                    "command": "moderonLogic.title.openFlasher.ru",
+                    "group": "navigation@3"
+                },
+                {
+                    "when": "resourceLangId == eepl && !moderonLogicLangRu",
+                    "command": "moderonLogic.title.attach.en",
+                    "group": "navigation@4"
+                },
+                {
+                    "when": "resourceLangId == eepl && moderonLogicLangRu",
+                    "command": "moderonLogic.title.attach.ru",
+                    "group": "navigation@4"
+                },
+                {
+                    "when": "resourceLangId == eepl && !moderonLogicLangRu",
+                    "command": "moderonLogic.title.buildAndDebug.en",
                     "group": "navigation@5"
+                },
+                {
+                    "when": "resourceLangId == eepl && moderonLogicLangRu",
+                    "command": "moderonLogic.title.buildAndDebug.ru",
+                    "group": "navigation@5"
+                }
+            ],
+            "commandPalette": [
+                {
+                    "command": "moderonLogic.title.buildAndFlash.en",
+                    "when": "false"
+                },
+                {
+                    "command": "moderonLogic.title.buildAndFlash.ru",
+                    "when": "false"
+                },
+                {
+                    "command": "moderonLogic.title.compileProject.en",
+                    "when": "false"
+                },
+                {
+                    "command": "moderonLogic.title.compileProject.ru",
+                    "when": "false"
+                },
+                {
+                    "command": "moderonLogic.title.runSimulator.en",
+                    "when": "false"
+                },
+                {
+                    "command": "moderonLogic.title.runSimulator.ru",
+                    "when": "false"
+                },
+                {
+                    "command": "moderonLogic.title.openFlasher.en",
+                    "when": "false"
+                },
+                {
+                    "command": "moderonLogic.title.openFlasher.ru",
+                    "when": "false"
+                },
+                {
+                    "command": "moderonLogic.title.attach.en",
+                    "when": "false"
+                },
+                {
+                    "command": "moderonLogic.title.attach.ru",
+                    "when": "false"
+                },
+                {
+                    "command": "moderonLogic.title.buildAndDebug.en",
+                    "when": "false"
+                },
+                {
+                    "command": "moderonLogic.title.buildAndDebug.ru",
+                    "when": "false"
                 }
             ]
         },
@@ -582,7 +761,26 @@
                 "language": "eepl",
                 "path": "./snippets/modbusSnippets.json"
             }
-        ]
+        ],
+        "viewsContainers": {
+            "activitybar": [
+                {
+                    "id": "moderon-logic-sidebar",
+                    "title": "Moderon Logic",
+                    "icon": "res/sidebar-icon.svg"
+                }
+            ]
+        },
+        "views": {
+            "moderon-logic-sidebar": [
+                {
+                    "type": "webview",
+                    "id": "moderonLogic.sidebar",
+                    "name": "Moderon Logic",
+                    "icon": "res/sidebar-icon.svg"
+                }
+            ]
+        }
     },
     "dependencies": {
         "fs-extra": "^11.3.3",

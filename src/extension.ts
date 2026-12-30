@@ -18,6 +18,9 @@ import { EGDBServer } from './EGDB_Server/egdbServer';
 import { EEPLColorProvider } from './lsp/color_provider';
 import { PackageInfo } from './packages';
 
+import { ModeronLogicSidebarProvider, VIEW_ID } from './sidebar';
+import { registerTitleBar } from './title-bar';
+import { ensureAutoUpdateEnabled } from './auto-update';
 
 let EEPL_stackOfCommands: string[] = []
 
@@ -26,7 +29,7 @@ let EEPL_isBuildFailed = true;
 let EEPL_isReqRebuild = true;
 
 
-export async function activate(context: vscode.ExtensionContext) {
+async function activateOriginal(context: vscode.ExtensionContext) {
 
   let extation = vscode.extensions.getExtension("Retrograd-Studios.moderon-logic");
 
@@ -818,6 +821,28 @@ export async function activate(context: vscode.ExtensionContext) {
   const provider = new EasyConfigurationProvider();
   context.subscriptions.push(vscode.debug.registerDebugConfigurationProvider('eembdbg', provider));
 
+}
+
+export async function activate(context: vscode.ExtensionContext): Promise<void> {
+  const provider = new ModeronLogicSidebarProvider(context);
+  registerTitleBar(context, provider);
+  void ensureAutoUpdateEnabled(context).catch((error) => {
+    console.error('[Moderon Logic] Auto-update setup failed:', error);
+  });
+
+  const originalActivation = activateOriginal(context);
+  provider.setReady(originalActivation);
+
+  context.subscriptions.push(
+    provider,
+    vscode.window.registerWebviewViewProvider(VIEW_ID, provider, {
+      webviewOptions: {
+        retainContextWhenHidden: true
+      }
+    })
+  );
+
+  return originalActivation;
 }
 
 
